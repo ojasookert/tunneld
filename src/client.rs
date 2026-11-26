@@ -5,7 +5,7 @@ use clap::Args as ClapArgs;
 use http_body_util::{combinators::BoxBody, BodyExt, Empty};
 use hyper::{Request, Uri};
 use hyper_util::rt::TokioIo;
-use rand::RngCore;
+use rand::Rng;
 use rustls_pki_types::ServerName;
 use serde::Deserialize;
 use sha1::{Digest, Sha1};
@@ -444,7 +444,7 @@ async fn copy_reader_to_h2(
 
 fn new_ws_key() -> String {
     let mut buf = [0u8; 16];
-    rand::thread_rng().fill_bytes(&mut buf);
+    rand::rng().fill_bytes(&mut buf);
     base64::engine::general_purpose::STANDARD.encode(buf)
 }
 
