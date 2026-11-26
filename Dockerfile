@@ -1,4 +1,4 @@
-FROM rust:1.95-alpine AS prod-builder
+FROM rust:1.100-alpine AS prod-builder
 RUN apk add --no-cache musl-dev
 WORKDIR /build
 COPY Cargo.toml Cargo.lock ./
@@ -6,7 +6,7 @@ COPY src ./src
 RUN cargo build --release \
  && strip target/release/tunneld
 
-FROM rust:1.95-bookworm AS cross-builder
+FROM rust:1.100-bookworm AS cross-builder
 RUN apt-get update && apt-get install -y --no-install-recommends \
         gcc-aarch64-linux-gnu \
         libc6-dev-arm64-cross \
@@ -24,7 +24,7 @@ RUN cargo build --release --target aarch64-unknown-linux-gnu \
  && aarch64-linux-gnu-strip target/aarch64-unknown-linux-gnu/release/tunneld \
  && x86_64-w64-mingw32-strip target/x86_64-pc-windows-gnu/release/tunneld.exe
 
-FROM alpine:3.20
+FROM alpine:3.24
 RUN apk add --no-cache ca-certificates
 
 COPY --from=prod-builder /build/target/release/tunneld /usr/local/bin/tunneld

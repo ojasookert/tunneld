@@ -166,7 +166,7 @@ pub async fn run(args: Args) -> Result<()> {
 
     let api = Router::new()
         .route("/api/tunnels", post(create_tunnel).get(list_tunnels))
-        .route("/api/tunnels/:id", delete(delete_tunnel))
+        .route("/api/tunnels/{id}", delete(delete_tunnel))
         .layer(tower_http::limit::RequestBodyLimitLayer::new(
             API_BODY_LIMIT,
         ));
@@ -410,11 +410,11 @@ fn wordlist() -> &'static [&'static str] {
 }
 
 fn generate_subdomain() -> String {
-    use rand::Rng;
+    use rand::RngExt;
     let words = wordlist();
-    let mut rng = rand::thread_rng();
+    let mut rng = rand::rng();
     (0..4)
-        .map(|_| words[rng.gen_range(0..words.len())])
+        .map(|_| words[rng.random_range(0..words.len())])
         .collect::<Vec<_>>()
         .join("-")
 }
