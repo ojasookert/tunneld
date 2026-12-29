@@ -1,6 +1,6 @@
-image: docker:29.10.1-cli
+image: docker:29.10.2-cli
 services:
-  - name: docker:29.10.1-dind
+  - name: docker:29.10.2-dind
     alias: docker
     command: ["dockerd", "--host=unix:///var/run/docker.sock", "--host=tcp://127.0.0.1:2375", "--tls=false"]
 
@@ -18,7 +18,7 @@ variables:
 
 test:
   stage: test
-  image: rust:1.100-bookworm
+  image: rust:1.101-bookworm
   before_script:
     - rustup component add rustfmt clippy
     - cargo install --quiet --locked cargo-audit
